@@ -895,7 +895,9 @@ const canonical = new URL("/", Astro.site);
           display: none !important;
         }
       }
-      @media not ((max-aspect-ratio: 1/1) or (max-width: 720px)) {
+      /* The exact opposite of the query above, written without "not (… or …)"
+         (Chrome 104+), which older TV and display browsers can't parse. */
+      @media (min-aspect-ratio: 1001/1000) and (min-width: 720.02px) {
         .m-only {
           display: none !important;
         }
@@ -1186,15 +1188,21 @@ const canonical = new URL("/", Astro.site);
         left: 50%;
         top: var(--cy, 50%);
         aspect-ratio: 1;
-        translate: -50% -50%;
+        /* transform, not the translate property (Chrome 104+), here and
+           below: older TV browsers would leave these off centre. */
+        transform: translate(-50%, -50%);
         border-radius: 50%;
       }
+      /* Explicit heights instead of aspect-ratio (Chrome 88+) wherever the
+         width is a length, so the circles stay round in older browsers. */
       .rings span:first-child {
         width: calc(var(--orb, 52svh) * 1.3);
+        height: calc(var(--orb, 52svh) * 1.3);
         border: 1px solid rgb(250 100 27 / 0.3);
       }
       .rings span:last-child {
         width: calc(var(--orb, 52svh) * 1.14);
+        height: calc(var(--orb, 52svh) * 1.14);
         border: 1px solid rgb(25 22 37 / 0.16);
         background: radial-gradient(closest-side, rgb(255 255 255 / 0.3), transparent);
       }
@@ -1206,10 +1214,10 @@ const canonical = new URL("/", Astro.site);
         border: 1px solid rgb(250 160 110 / 0.32);
         filter: blur(0.6px);
       }
-      .bokeh i:nth-child(1) { left: -3%; top: 17%; width: 10svh; }
-      .bokeh i:nth-child(2) { left: -4%; top: 68%; width: 13svh; opacity: 0.8; }
-      .bokeh i:nth-child(3) { left: 88%; top: 13%; width: 10svh; opacity: 0.7; filter: blur(3px); }
-      .bokeh i:nth-child(4) { left: 88%; top: 62%; width: 9svh; opacity: 0.6; filter: blur(3px); }
+      .bokeh i:nth-child(1) { left: -3%; top: 17%; width: 10svh; height: 10svh; }
+      .bokeh i:nth-child(2) { left: -4%; top: 68%; width: 13svh; height: 13svh; opacity: 0.8; }
+      .bokeh i:nth-child(3) { left: 88%; top: 13%; width: 10svh; height: 10svh; opacity: 0.7; filter: blur(3px); }
+      .bokeh i:nth-child(4) { left: 88%; top: 62%; width: 9svh; height: 9svh; opacity: 0.6; filter: blur(3px); }
       .orb {
         inset: 0;
         width: 100%;
@@ -1356,7 +1364,7 @@ const canonical = new URL("/", Astro.site);
         top: -2px;
         width: 72px;
         height: 3px;
-        translate: -50% 0;
+        transform: translateX(-50%);
         border-radius: 2px;
         background: var(--orange);
       }
@@ -1479,6 +1487,18 @@ const canonical = new URL("/", Astro.site);
         gap: 2cqi;
         font-size: clamp(11px, 1.95cqi, 15px);
         color: var(--ink);
+      }
+      /* Browsers without container units (Chrome < 105): the same sizes for
+         the desktop layout, where the dashboard is about half the viewport
+         wide. A block of its own, the minifier drops a plain fallback gap. */
+      @supports not (width: 1cqi) {
+        .portal-title {
+          font-size: clamp(17px, 1.6vw, 28px);
+        }
+        .portal-board {
+          gap: 1vw;
+          font-size: clamp(11px, 0.98vw, 15px);
+        }
       }
       .portal-board :global(.ic-sm) {
         width: 1.45em;
@@ -1620,6 +1640,7 @@ const canonical = new URL("/", Astro.site);
       }
       /* One-liners centre on the icon; longer items hang from their first line. */
       .tasks li span {
+        padding-top: calc((26px - 1.45em) / 2); /* browsers without lh */
         padding-top: calc((26px - 1lh) / 2);
       }
       .tasks :global(.ic) {
@@ -1708,7 +1729,7 @@ const canonical = new URL("/", Astro.site);
         right: -10vw;
         top: 10%;
         width: 60vw;
-        aspect-ratio: 1;
+        height: 60vw;
         border-radius: 50%;
         background: radial-gradient(closest-side, rgb(250 100 27 / 0.32), rgb(250 100 27 / 0.08) 55%, transparent);
         filter: blur(20px);
@@ -1823,6 +1844,22 @@ const canonical = new URL("/", Astro.site);
         width: 86%;
         border: 1px solid rgb(25 22 37 / 0.3);
       }
+      /* Browsers without aspect-ratio (Chrome < 88): the photo frame and the
+         rings over it get their height from padding, which is a share of the
+         width. */
+      @supports not (aspect-ratio: 1) {
+        .team-photo::before {
+          content: "";
+          display: block;
+          padding-top: 83.33%; /* 1 / 1.2 */
+        }
+        .team-rings span:first-child {
+          padding-top: 104%;
+        }
+        .team-rings span:last-child {
+          padding-top: 86%;
+        }
+      }
       .team-copy {
         grid-column: 2;
         grid-row: 2;
@@ -1870,10 +1907,10 @@ const canonical = new URL("/", Astro.site);
         width: 20px;
         height: 20px;
         color: var(--ink);
-        transition: rotate 0.3s;
+        transition: transform 0.3s;
       }
       .person[open] :global(.chev) {
-        rotate: 90deg;
+        transform: rotate(90deg);
       }
       .person ul {
         margin: 0;
@@ -1966,7 +2003,7 @@ const canonical = new URL("/", Astro.site);
         top: 1px;
         width: 12px;
         height: 12px;
-        translate: 0 -50%;
+        transform: translateY(-50%);
         border-radius: 50%;
         background: var(--ink);
       }
@@ -2122,11 +2159,11 @@ const canonical = new URL("/", Astro.site);
         width: 12px;
         height: 1.5px;
         background: currentColor;
-        translate: -50% -50%;
-        transition: scale 0.3s;
+        transform: translate(-50%, -50%);
+        transition: transform 0.3s;
       }
       .plus::after {
-        rotate: 90deg;
+        transform: translate(-50%, -50%) rotate(90deg);
       }
       /* Open: an orange minus in an orange ring, as in the mockup. */
       .faq details[open] .plus {
@@ -2134,7 +2171,7 @@ const canonical = new URL("/", Astro.site);
         color: var(--orange);
       }
       .faq details[open] .plus::after {
-        scale: 0;
+        transform: translate(-50%, -50%) rotate(90deg) scale(0);
       }
       .faq details p {
         margin: 0;
@@ -2169,10 +2206,12 @@ const canonical = new URL("/", Astro.site);
       }
       .contact-rings span:first-child {
         width: min(96svh, 96vw);
+        height: min(96svh, 96vw);
         border: 1px solid rgb(250 100 27 / 0.28);
       }
       .contact-rings span:last-child {
         width: min(80svh, 82vw);
+        height: min(80svh, 82vw);
         border: 1px solid rgb(25 22 37 / 0.16);
         background: radial-gradient(closest-side, rgb(255 255 255 / 0.3), transparent);
       }
@@ -2182,7 +2221,7 @@ const canonical = new URL("/", Astro.site);
         bottom: -18svh;
         width: 70vw;
         height: 40svh;
-        translate: -50% 0;
+        transform: translateX(-50%);
         background: radial-gradient(closest-side, rgb(250 110 40 / 0.5), rgb(250 110 40 / 0.15) 55%, transparent);
         filter: blur(30px);
         pointer-events: none;
@@ -2393,9 +2432,9 @@ const canonical = new URL("/", Astro.site);
           margin: 3svh calc(-1 * var(--pad)) 0;
           aspect-ratio: 1 / 0.82;
         }
-        .bokeh i:nth-child(1) { left: 2%; top: 22%; width: 64px; }
-        .bokeh i:nth-child(2) { left: 80%; top: 0%; width: 72px; opacity: 0.8; }
-        .bokeh i:nth-child(3) { left: 80%; top: 70%; width: 66px; }
+        .bokeh i:nth-child(1) { left: 2%; top: 22%; width: 64px; height: 64px; }
+        .bokeh i:nth-child(2) { left: 80%; top: 0%; width: 72px; height: 72px; opacity: 0.8; }
+        .bokeh i:nth-child(3) { left: 80%; top: 70%; width: 66px; height: 66px; }
         .bokeh i:nth-child(4) { display: none; }
         .highlights {
           display: block;
@@ -2746,8 +2785,8 @@ const canonical = new URL("/", Astro.site);
         .contact {
           padding-top: 16svh;
         }
-        .contact-rings span:first-child { width: 150vw; }
-        .contact-rings span:last-child { width: 122vw; }
+        .contact-rings span:first-child { width: 150vw; height: 150vw; }
+        .contact-rings span:last-child { width: 122vw; height: 122vw; }
         .contact-body h2 {
           font-size: clamp(26px, 8vw, 40px);
         }

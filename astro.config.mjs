@@ -14,8 +14,13 @@ export default defineConfig({
     build: {
       // Astro builds for "esnext", so the CSS minifier adds no vendor prefixes
       // (e.g. -webkit-backdrop-filter for the frosted nav in Safari < 18).
-      // Vite's own default browser baseline:
-      cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
+      // Vite's own default baseline, with Chrome lowered to 80: the built-in
+      // browsers of TVs and meeting-room displays run Chromium versions years
+      // behind. With chrome80 the minifier writes media queries as max-width
+      // instead of the range syntax (width<=720px, Chrome 104+), expands inset
+      // (Chrome 87+) and keeps fallback lines for newer units. svh is handled
+      // in postcss.config.mjs.
+      cssTarget: ['chrome80', 'edge80', 'firefox114', 'safari16.4', 'ios16.4'],
     },
   },
 });

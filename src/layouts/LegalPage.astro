@@ -201,16 +201,19 @@ const text = ((await Astro.slots.render("default")) ?? "").replace(/<h2>([\s\S]*
         position: absolute;
         left: 78%;
         top: var(--cy);
-        aspect-ratio: 1;
-        translate: -50% -50%;
+        /* transform and explicit heights instead of the translate property
+           (Chrome 104+) and aspect-ratio (Chrome 88+), for older TV browsers. */
+        transform: translate(-50%, -50%);
         border-radius: 50%;
       }
       .rings span:first-child {
         width: min(78svh, 70vw);
+        height: min(78svh, 70vw);
         border: 1px solid rgb(250 100 27 / 0.3);
       }
       .rings span:last-child {
         width: min(62svh, 56vw);
+        height: min(62svh, 56vw);
         border: 1px solid rgb(25 22 37 / 0.16);
         background: radial-gradient(closest-side, rgb(255 255 255 / 0.3), transparent);
       }
@@ -222,15 +225,15 @@ const text = ((await Astro.slots.render("default")) ?? "").replace(/<h2>([\s\S]*
         border: 1px solid rgb(250 160 110 / 0.32);
         filter: blur(0.6px);
       }
-      .bokeh i:nth-child(1) { left: 58%; top: 30%; width: 7svh; }
-      .bokeh i:nth-child(2) { left: 92%; top: 74%; width: 10svh; opacity: 0.7; filter: blur(3px); }
+      .bokeh i:nth-child(1) { left: 58%; top: 30%; width: 7svh; height: 7svh; }
+      .bokeh i:nth-child(2) { left: 92%; top: 74%; width: 10svh; height: 10svh; opacity: 0.7; filter: blur(3px); }
       .intro-glow {
         position: absolute;
         left: 78%;
         bottom: -22svh;
         width: 60vw;
         height: 36svh;
-        translate: -50% 0;
+        transform: translateX(-50%);
         background: radial-gradient(closest-side, rgb(250 110 40 / 0.4), rgb(250 110 40 / 0.12) 55%, transparent);
         filter: blur(30px);
         pointer-events: none;
@@ -472,8 +475,8 @@ const text = ((await Astro.slots.render("default")) ?? "").replace(/<h2>([\s\S]*
         .rings span {
           left: 82%;
         }
-        .rings span:first-child { width: 86vw; }
-        .rings span:last-child { width: 68vw; }
+        .rings span:first-child { width: 86vw; height: 86vw; }
+        .rings span:last-child { width: 68vw; height: 68vw; }
         .bokeh i:nth-child(1) { left: 8%; top: 16%; }
         .back {
           margin-top: 3.6svh;
