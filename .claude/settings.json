@@ -1,5 +1,6 @@
 {
   "enabledPlugins": {
-    "scroll-world@scroll-world": true
+    "scroll-world@scroll-world": true,
+    "claude-seo@agricidaniel-claude-seo": true
   }
 }
