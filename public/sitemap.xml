@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Only the homepage: Impressum and Datenschutz are noindex (LegalPage.astro). -->
+<!-- Start page and the two audience pages. Impressum and Datenschutz are
+     noindex (LegalPage.astro). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://domvesta.de/</loc>
+  </url>
+  <url>
+    <loc>https://domvesta.de/hausverwaltungen/</loc>
+  </url>
+  <url>
+    <loc>https://domvesta.de/gewerbe/</loc>
   </url>
 </urlset>

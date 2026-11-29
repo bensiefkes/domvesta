@@ -1,0 +1,15 @@
+---
+// The wireframe orb with its rings and satellites. The canvas is filled by
+// src/scripts/orb.ts (three.js), mounted from Site.astro's page script; the
+// CSS layers carry the composition until then, and on their own without WebGL.
+---
+
+<div class="energy-orb" aria-hidden="true">
+  <canvas></canvas>
+  <span class="orb-satellite s1"></span>
+  <span class="orb-satellite s2"></span>
+  <span class="orb-satellite s3"></span>
+  <span class="orb-ring one"></span>
+  <span class="orb-ring two"></span>
+  <div class="orb-glow"></div>
+</div>

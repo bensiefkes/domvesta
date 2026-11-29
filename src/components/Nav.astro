@@ -1,65 +1,44 @@
 ---
-// Top bar shared by the homepage and the legal pages.
-// Desktop: brand, four section links, two service links (FAQ/Kontakt, or
-// Impressum/Datenschutz on the legal pages) and a WhatsApp button.
-// Phones: brand, WhatsApp, call and burger. The burger opens a full-screen
-// index of all sections, numbered like the section counters, plus the CTA.
-import { sections, pad2, ctaLink, mail, phone, whatsapp } from "../data/site";
+// Top bar of the legal pages and the 404 page (LegalPage.astro). The start
+// page and the audience pages have their own header in Site.astro.
+// Desktop: brand, the two audience links, Impressum/Datenschutz and a WhatsApp
+// button. Phones: brand, WhatsApp, call and burger. The burger opens a
+// full-screen menu with the pages, numbered, plus the CTA.
+import { ctaLink, mail, phone, whatsapp } from "../data/site";
 import { sm } from "./icons";
 import Mark from "./Mark.astro";
 import Social from "./Social.astro";
 
 interface Props {
-  /** Where the homepage lives: "" on the homepage itself, "/" elsewhere. */
-  home?: string;
   /** On a legal page: which one is current. */
   legal?: "impressum" | "datenschutz";
 }
 
-const { home = "", legal } = Astro.props;
-const onPage = home === "";
-const href = (id: string) => (id === "top" ? (onPage ? "#top" : home) : `${home}#${id}`);
-// On the page itself, "top" and "leistungen" jump into the pinned opening by
-// progress instead of by element (the page script handles [data-goto]).
-const goto = (id: string) => (!onPage ? undefined : id === "top" ? "0" : id === "leistungen" ? "1" : undefined);
-const main = [
-  { id: "leistungen", label: "Vorteile" },
-  { id: "strom-gas", label: "Strom & Gas" },
-  { id: "versicherungen", label: "Versicherungen" },
-  { id: "team", label: "Über uns" },
+const { legal } = Astro.props;
+// Trailing slashes: GitHub Pages serves /impressum/ and 301s /impressum to it.
+const pages = [
+  { href: "/hausverwaltungen/", label: "Für Hausverwaltungen" },
+  { href: "/gewerbe/", label: "Für Gewerbe" },
 ];
-// Trailing slash: GitHub Pages serves /impressum/ and 301s /impressum to it.
-const legalHref = (p: string) => `/${p}/`;
+const legalPages = [
+  { id: "impressum", href: "/impressum/", label: "Impressum" },
+  { id: "datenschutz", href: "/datenschutz/", label: "Datenschutz" },
+] as const;
+const menu = [{ href: "/", label: "Startseite" }, ...pages];
 ---
 
 <header class="nav">
-  <a class="brand" href={href("top")} data-goto={goto("top")}><Mark class="brand-mark" />Domvesta</a>
+  <a class="brand" href="/"><Mark class="brand-mark" />Domvesta</a>
   <nav class="links" aria-label="Hauptnavigation">
+    {pages.map((p) => <a href={p.href}>{p.label}</a>)}
+  </nav>
+  <nav class="links end" aria-label="Rechtliches">
     {
-      main.map((m) => (
-        <a href={href(m.id)} data-goto={goto(m.id)} data-nav={onPage ? m.id : undefined}>
-          {m.label}
+      legalPages.map((p) => (
+        <a href={p.href} class:list={{ active: legal === p.id }} aria-current={legal === p.id ? "page" : undefined}>
+          {p.label}
         </a>
       ))
-    }
-  </nav>
-  <nav class="links end" aria-label={legal ? "Rechtliches" : "Service"}>
-    {
-      legal ? (
-        <>
-          <a href={legalHref("impressum")} class:list={{ active: legal === "impressum" }} aria-current={legal === "impressum" ? "page" : undefined}>
-            Impressum
-          </a>
-          <a href={legalHref("datenschutz")} class:list={{ active: legal === "datenschutz" }} aria-current={legal === "datenschutz" ? "page" : undefined}>
-            Datenschutz
-          </a>
-        </>
-      ) : (
-        <>
-          <a href={href("faq")} data-nav="faq">FAQ</a>
-          <a href={href("kontakt")} data-nav="kontakt">Kontakt</a>
-        </>
-      )
     }
     <a class="wa" href={whatsapp.href} target="_blank" rel="noopener" aria-label={`WhatsApp: ${whatsapp.label}`}>
       <Fragment set:html={sm("whatsapp")} />
@@ -82,14 +61,14 @@ const legalHref = (p: string) => `/${p}/`;
 <!-- Outside the header on purpose: .nav.solid has a backdrop-filter, which would
      make the header the containing block for this fixed panel. -->
 <div class="menu" id="menu" inert>
-  <nav aria-label="Abschnitte">
+  <nav aria-label="Seiten">
     <ol class="menu-list">
       {
-        sections.map((s, i) => (
+        menu.map((m, i) => (
           <li>
-            <a href={href(s.id)} data-goto={goto(s.id)}>
-              <span class="menu-num">{pad2(i + 1)}</span>
-              {s.label}
+            <a href={m.href}>
+              <span class="menu-num">{String(i + 1).padStart(2, "0")}</span>
+              {m.label}
             </a>
           </li>
         ))
@@ -101,8 +80,7 @@ const legalHref = (p: string) => `/${p}/`;
     <a class="menu-mail" href={`mailto:${mail}`}>{mail}</a>
     <Social />
     <p class="menu-legal">
-      <a href={legalHref("impressum")}>Impressum</a>
-      <a href={legalHref("datenschutz")}>Datenschutz</a>
+      {legalPages.map((p) => <a href={p.href}>{p.label}</a>)}
     </p>
   </div>
 </div>
@@ -134,15 +112,9 @@ const legalHref = (p: string) => `/${p}/`;
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && open) setOpen(false, true);
   });
-  // Capture phase: close and unlock scrolling before a link's own handler
-  // (e.g. the page's [data-goto] jump) scrolls.
-  menu.addEventListener(
-    "click",
-    (e) => {
-      if ((e.target as Element).closest("a")) setOpen(false);
-    },
-    { capture: true },
-  );
+  menu.addEventListener("click", (e) => {
+    if ((e.target as Element).closest("a")) setOpen(false);
+  });
   phoneMq.addEventListener("change", () => !phoneMq.matches && setOpen(false));
 </script>
 

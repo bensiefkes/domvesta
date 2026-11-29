@@ -8,23 +8,27 @@ web
 
 ## Users
 
-Decision-makers at German Hausverwaltungen (property management companies) — owners and managing staff who juggle many Versorger, insurers, and contract documents across their Liegenschaften. They arrive via referral or the founders' outreach, evaluating whether to hand over their energy and insurance administration. Secondary audience: the founders' existing network (bensiefkes.de clients, ProvenExpert reviewers) checking credibility.
+Two audiences since November 2026, each with its own page:
+
+- **Hausverwaltungen** (property management companies): owners and managing staff who juggle many Versorger and contract documents across their Liegenschaften.
+- **Gewerbe / Mittelstand**: businesses with one or several Standorte for whom energy is a major cost.
+
+They arrive via referral or the founders' outreach. Secondary audience: the founders' existing network checking credibility.
 
 ## Product Purpose
 
-Domvesta is a two-person consultancy that takes energy (Strom & Gas) and insurance administration off Hausverwaltungen's plates. This site is its marketing presence: a German-language one-pager whose job is to earn trust and convert visitors into booked Erstgespräche. Success = a visitor books a first call via Calendly (primary conversion); the contact form is a secondary channel.
+Domvesta is a two-person energy brokerage (Strom & Gas). It bundles the demand of many customers to negotiate better conditions, gives them a digital Lieferstellenportal and stays their personal contact towards the Versorger. **Insurance is no longer offered (customer decision, November 2026): nothing on the site may mention Versicherungen.** The site's job is to earn trust and convert visitors into booked Erstgespräche via Calendly.
 
 ## Positioning
 
-"Mehr Zeit für Hausverwaltungen. Energie & Versicherung – aus einer Hand." One Ansprechpartner instead of ten: Domvesta uniquely bundles both energy contracts and insurance (including Schadensmanagement) for property managers, combining a digital Lieferstellenportal with personal advice. Neighboring competitors do either insurance brokerage or energy consulting; the bundle plus Hausverwaltung specialization is the claim.
+"Strom und Gas zu Bündelkonditionen." Hausverwaltungen: "Energie bündeln. Verwaltung entlasten." Gewerbe: "Bündelkonditionen für den Mittelstand." Bundled purchasing power, one portal, two named contacts.
 
 ## Operating Context
 
 - Client project: the site is built freelance for the founders (repo "joshua"); copy and structure went through client feedback rounds in July 2026 (docs/feedback.md, comments in src/data/site.ts).
 - Content sources of truth: docs/copy.md (Wer wir sind, Ablauf) and docs/copy_v2.md (Hero, Was wir machen). Copy is client-approved wording — do not rewrite it silently.
-- Client feedback (July 2026) already applied: only 2 service areas (Energie + Versicherung, Schadensmanagement folded into Versicherung as a note); services as scannable bullet points with keyword tags; compact expert cards under the team photo instead of long prose; Mehrfamilienhaus background image in the hero.
 - A desktop PDF export (scripts/export-pdf.mjs → pdf/Domvesta-Website-Desktop.pdf) exists for client review rounds.
-- Site structure: single landing page (index.astro) plus Impressum and Datenschutz legal pages. Impressum data mirrors bensiefkes.de/impressum (legal review flagged by client).
+- Site structure (November 2026, after the customer's own preview site): `/` lets the visitor pick an audience; `/hausverwaltungen/` and `/gewerbe/` share one template (src/components/AudiencePage.astro, texts in src/data/audiences.ts, styles in src/styles/site.css); plus Impressum and Datenschutz. The Impressum lists the two owners as "Energiemakler"; the § 34d insurance-broker details were removed in November 2026.
 
 ## Capabilities and Constraints
 
@@ -36,15 +40,14 @@ Domvesta is a two-person consultancy that takes energy (Strom & Gas) and insuran
 
 ## Brand Commitments
 
-- Name: **Domvesta** — confirmed final (July 2026). Logo: public/logo.png. Claim: "Mehr Zeit für Hausverwaltungen." / "Energie & Versicherung – aus einer Hand."
-- Founders appear by name with real credentials: Ben Siefkes (Versicherung, since 2019) and Joshua de Buhr (Energie, since 2021). Team photo: public/team.png.
+- Name: **Domvesta** — confirmed final (July 2026). Logo: public/logo.png. Claim: "Strom & Gas. Gemeinsam mehr erreichen."
+- Founders appear by name: Joshua de Buhr and Ben Siefkes, both "Ihr Ansprechpartner bei Domvesta". Team photo: public/team.webp.
 - Voice: direct, entlastend, lightly playful ("Alter Verwalter, ist das einfach!", "Verwalten war gestern."), but professional — the audience is B2B.
 - Fonts in use: Instrument Serif + Schibsted Grotesk (via Fontsource).
 
 ## Evidence on Hand
 
 - Real ProvenExpert rating: 4,9/5 from 55+ reviews (https://www.provenexpert.com/ben-siefkes-finanz-und-versicherungsmakler/) — the only third-party proof; it belongs to Ben Siefkes' existing broker profile.
-- Real partnership: Wirth Rechtsanwälte + the insurance partner's digital Schadenmanager (named in the Schadensmanagement copy).
 - Real legal/contact data for the Impressum from bensiefkes.de (Raiffeisenstraße 23, 26122 Oldenburg).
 - Two real testimonials supplied by the client (October 2026): Carlo Kuhnert (Kuhnert Immobilien) and BKM Immobilienverwaltung, shown in the Kundenstimmen section. No case studies, client counts, or savings figures exist — do not fabricate any, and add testimonials only when the client supplies them.
 

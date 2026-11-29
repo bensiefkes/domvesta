@@ -1,0 +1,206 @@
+---
+// Shell of the start page (/) and the two audience pages (/hausverwaltungen/,
+// /gewerbe/): <head>, top bar, footer, stylesheet and the page script.
+// Design and texts follow the customer's preview (November 2026). The legal
+// pages keep their own layout (LegalPage.astro).
+import "@fontsource-variable/archivo/wdth.css";
+// Only 400 and 600, like the preview: medium (450/500) text falls back to 400.
+import "@fontsource/schibsted-grotesk/400.css";
+import "@fontsource/schibsted-grotesk/600.css";
+import "../styles/site.css";
+// Same file as the @font-face above (Vite hashes by content), preloaded so the
+// headline, nav and buttons don't wait for the CSS to discover it.
+import archivoLatin from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
+import Mark from "../components/Mark.astro";
+import { instagram } from "../data/site";
+
+interface Props {
+  /** body[data-page]: the stylesheet tells the pages apart by it. */
+  page: "home" | "hausverwaltung" | "gewerbe";
+  title: string;
+  description: string;
+  /** The page's own path, e.g. "/gewerbe/". */
+  path: string;
+  /** Audience pages: the link to the other audience, at the end of the nav. */
+  other?: { href: string; label: string };
+}
+
+const { page, title, description, path, other } = Astro.props;
+const canonical = new URL(path, Astro.site);
+const home = page === "home";
+const navLinks = [
+  { href: "#vorteile", label: "Vorteile" },
+  { href: "#portal", label: "Energieportal" },
+  { href: "#strategie", label: "Strategie" },
+  { href: "#team", label: "Über uns" },
+  { href: "#kontakt", label: "Kontakt" },
+];
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f0e6" />
+    <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href={canonical} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <!-- Link previews (Open Graph), e.g. when a page is shared on WhatsApp.
+         public/og.jpg: 1200×630 capture of the start page's headline and orb. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content="Domvesta" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL("/og.jpg", Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Domvesta: Strom und Gas zu Bündelkonditionen." />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body data-page={page}>
+    <a class="skip" href="#main">Zum Inhalt</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="Domvesta Startseite"><Mark class="brand-mark" uid="dv-head" /><span>Domvesta</span></a>
+        {
+          home ? (
+            <span class="entry-label">Strom &amp; Gas</span>
+          ) : (
+            <>
+              <button class="menu-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-nav">
+                <span />
+                <span />
+              </button>
+              <nav id="main-nav" aria-label="Hauptnavigation">
+                {navLinks.map((l) => (
+                  <a href={l.href}>{l.label}</a>
+                ))}
+                {other && (
+                  <a class="audience-switch" href={other.href}>
+                    {other.label}
+                  </a>
+                )}
+              </nav>
+            </>
+          )
+        }
+      </div>
+    </header>
+
+    <slot />
+
+    {
+      home ? (
+        <footer class="entry-footer container">
+          <a href="/impressum/">Impressum</a>
+          <a href="/datenschutz/">Datenschutz</a>
+        </footer>
+      ) : (
+        <footer>
+          <div class="container footer-main">
+            <a class="brand" href="/" aria-label="Domvesta Startseite"><Mark class="brand-mark" uid="dv-foot" /><span>Domvesta</span></a>
+            <p>Strom &amp; Gas. Gemeinsam mehr erreichen.</p>
+            <div>
+              <a href={instagram} target="_blank" rel="noopener">Instagram</a>
+              <a href="/impressum/">Impressum</a>
+              <a href="/datenschutz/">Datenschutz</a>
+            </div>
+          </div>
+          <div class="container footer-bottom">
+            <span>© Domvesta</span>
+            <span>Energie für Hausverwaltungen und Gewerbe</span>
+          </div>
+        </footer>
+      )
+    }
+
+    <script>
+      import { mountPortal } from "../scripts/portal";
+
+      // --- phone menu (audience pages)
+      const menu = document.querySelector<HTMLButtonElement>(".menu-toggle");
+      const nav = document.querySelector<HTMLElement>("#main-nav");
+      if (menu && nav) {
+        const setOpen = (open: boolean) => {
+          menu.setAttribute("aria-expanded", String(open));
+          menu.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+          nav.classList.toggle("open", open);
+        };
+        menu.addEventListener("click", () => setOpen(menu.getAttribute("aria-expanded") !== "true"));
+        nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && nav.classList.contains("open")) {
+            setOpen(false);
+            menu.focus();
+          }
+        });
+      }
+
+      // --- the clickable portal example (audience pages)
+      const panel = document.querySelector<HTMLElement>(".portal-panel");
+      if (panel) mountPortal(panel);
+
+      // --- the orbs: three.js is by far the heaviest script and pure
+      // decoration, so it loads once the page has painted and is idle.
+      const wraps = [...document.querySelectorAll<HTMLElement>(".energy-orb")];
+      const loadOrbs = () =>
+        import("../scripts/orb")
+          .then(({ mountOrb }) => {
+            for (const wrap of wraps) {
+              const canvas = wrap.querySelector("canvas")!;
+              // Night-navy cage around the orange core; over the dark contact
+              // section the cage is lifted to a warm light tone instead.
+              const colors = wrap.closest(".contact")
+                ? { shell: 0xffb46a, inner: 0xffd3a3, nodes: 0xffc58b, smoke: 0x9a3d0c, edgeGlow: 0xffd3a3 }
+                : { shell: 0x191625, inner: 0x191625, nodes: 0x191625, smoke: 0x9a3d0c, edgeGlow: 0x191625 };
+              try {
+                const orb = mountOrb(canvas, { colors });
+                const frame = () =>
+                  orb.setFrame({
+                    y: canvas.clientHeight * 0.5,
+                    size: Math.min(canvas.clientWidth, canvas.clientHeight) * 0.72,
+                  });
+                frame();
+                orb.setProgress(0, 0);
+                wrap.classList.add("orb-ready");
+                const ro = new ResizeObserver(frame);
+                ro.observe(canvas);
+                // Pause while off screen.
+                const io = new IntersectionObserver((entries) =>
+                  orb.setProgress(0, entries[entries.length - 1].isIntersecting ? 0 : 1),
+                );
+                io.observe(wrap);
+                window.addEventListener(
+                  "pagehide",
+                  () => {
+                    ro.disconnect();
+                    io.disconnect();
+                    orb.dispose();
+                  },
+                  { once: true },
+                );
+              } catch (err) {
+                // No WebGL: the CSS layers still carry the composition.
+                wrap.classList.add("orb-fallback");
+                console.warn("[domvesta] orb disabled:", err);
+              }
+            }
+          })
+          .catch((err) => {
+            wraps.forEach((w) => w.classList.add("orb-fallback"));
+            console.warn("[domvesta] orb disabled:", err);
+          });
+      if (wraps.length)
+        requestAnimationFrame(() =>
+          "requestIdleCallback" in window ? requestIdleCallback(loadOrbs, { timeout: 2000 }) : setTimeout(loadOrbs, 200),
+        );
+    </script>
+  </body>
+</html>

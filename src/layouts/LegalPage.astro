@@ -46,7 +46,7 @@ const text = ((await Astro.slots.render("default")) ?? "").replace(/<h2>([\s\S]*
     <title>{title} – Domvesta</title>
   </head>
   <body>
-    <Nav home={home} legal={page} />
+    <Nav legal={page} />
 
     <main>
       <section class="intro" aria-labelledby="legal-title">

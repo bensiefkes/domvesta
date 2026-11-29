@@ -1,28 +1,7 @@
 // ============================================================================
-// Zentrale Daten der Domvesta-Website: Abschnittsindex, Kontaktwege,
-// Gründer und Rechtliches. Seitentexte stehen in src/pages/index.astro
-// (Textstand: docs/copy_v4.md).
+// Zentrale Daten der Domvesta-Website: Kontaktwege und Rechtliches.
+// Seitentexte der beiden Zielgruppenseiten: src/data/audiences.ts.
 // ============================================================================
-
-// --- Abschnitte -------------------------------------------------------------
-// Zähler wie "03 / 09 · Strom & Gas" und das mobile Menü lesen von hier.
-export const sections = [
-  { id: "top", label: "Überblick" },
-  { id: "leistungen", label: "Ihre Vorteile" },
-  { id: "strom-gas", label: "Strom & Gas" },
-  { id: "versicherungen", label: "Versicherungen" },
-  { id: "entscheidung", label: "Klar entscheiden" },
-  { id: "team", label: "Ihr Team" },
-  { id: "ablauf", label: "So starten wir" },
-  { id: "stimmen", label: "Kundenstimmen" },
-  { id: "faq", label: "Häufige Fragen" },
-  { id: "kontakt", label: "Kontakt" },
-] as const;
-
-export const pad2 = (n: number) => String(n).padStart(2, "0");
-
-/** "03 / 09 · Strom & Gas" for section number n (1-based). */
-export const counter = (n: number) => `${pad2(n)} / ${pad2(sections.length)} · ${sections[n - 1].label}`;
 
 // --- Kontakt ----------------------------------------------------------------
 export const mail = "info@domvesta.de";
@@ -38,13 +17,13 @@ export const ctaLink = {
 } as const;
 
 // --- Rechtliches (Impressum + verantwortliche Stelle im Datenschutz) ---------
-// Anschrift, Tätigkeit und E-Mail nach Kundenvorgabe (Oktober 2026); Telefon
-// und Registerangaben weiterhin aus bensiefkes.de/impressum. Der
+// Anschrift und E-Mail nach Kundenvorgabe (Oktober 2026), Telefon aus
+// bensiefkes.de/impressum. Tätigkeit seit November 2026 ohne Versicherungen. Der
 // Unternehmensberater ist extern und steht nur im Impressum als "Beraten
 // durch" (Kundenvorgabe Oktober 2026).
 export const legal = {
   owners: ["Ben Siefkes", "Joshua de Buhr"],
-  business: "Energie- und Versicherungsmakler",
+  business: "Energiemakler",
   consultant: { name: "Frank Willers", role: "Unternehmensberater", web: "https://frankwillers.com/" },
   street: "Hermann-Allmers-Weg 3",
   city: "26122 Oldenburg",
@@ -52,29 +31,3 @@ export const legal = {
   phoneHref: "+491727856681",
   email: "info@domvesta.de",
 } as const;
-
-// --- Gründer ----------------------------------------------------------------
-// Aufklappbare Personen-Karten im Team-Abschnitt (Vorname, Rolle, Stichpunkte).
-export const founders = [
-  {
-    name: "Joshua de Buhr",
-    role: "Strom, Gas & Energieprojekte",
-    points: [
-      "Seit 2021 in der Energiebranche",
-      "Spezialist für Strom & Gas",
-      "Planung und Optimierung von Energieverträgen",
-      "Photovoltaik- und Wärmepumpenprojekte",
-    ],
-  },
-  {
-    name: "Ben Siefkes",
-    role: "Versicherungen & Rahmenverträge",
-    points: [
-      "Seit 2019 in der Finanz- und Versicherungsbranche",
-      "Fokus Hausverwaltungen",
-      "Spezialist für Rahmenverträge",
-      "Wohngebäude- und Grundbesitzerhaftpflicht",
-      "Gewerbeversicherungen",
-    ],
-  },
-] as const;

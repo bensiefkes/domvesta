@@ -1,0 +1,450 @@
+---
+// One audience page (/hausverwaltungen/ or /gewerbe/). Both share this
+// structure; what differs comes from src/data/audiences.ts, texts that are the
+// same on both pages stand here. Class names are those of src/styles/site.css.
+import Site from "../layouts/Site.astro";
+import EnergyOrb from "./EnergyOrb.astro";
+import Mark from "./Mark.astro";
+import { icon } from "./icons";
+import { voices, type Audience } from "../data/audiences";
+import { ctaLink, mail, phone, whatsapp } from "../data/site";
+import { portalTabs, portalView } from "../scripts/portal";
+
+interface Props {
+  audience: Audience;
+}
+const a = Astro.props.audience;
+
+const portalFeatures = [
+  { icon: "doc", title: "Verträge & Abrechnungen", text: a.portal.documents },
+  {
+    icon: "gauge",
+    title: "Vorgänge einfacher erledigen",
+    text: "Zählerstände melden, Abschläge ändern, Rechnungsadresse und Bankverbindung aktualisieren sowie SEPA-Mandate verwalten.",
+  },
+  { icon: "plus", ...a.portal.grow },
+] as const;
+
+const steps = [
+  { icon: "doc", title: "Kurz kennenlernen", text: a.steps[0] },
+  { icon: "chart", title: "Angebote vergleichen", text: a.steps[1] },
+  { icon: "check", title: "Gemeinsam umsetzen", text: a.steps[2] },
+] as const;
+---
+
+<Site page={a.page} title={a.title} description={a.description} path={a.path} other={a.other}>
+  <main id="main">
+    <!-- ============ Hero ============ -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">Unsere Mission</p>
+        <h1>{a.hero.title[0]}<br /><em>{a.hero.title[1]}</em></h1>
+        <p class="hero-desc">{a.hero.text}</p>
+        <div class="actions">
+          <a class="button" {...ctaLink}>{a.hero.cta}</a>
+          <a class="text-link" href="#portal">Portal ausprobieren</a>
+        </div>
+        <p class="hero-reassurance">{a.hero.note}</p>
+      </div>
+      <EnergyOrb />
+    </section>
+
+    <div class="container benefit-strip">
+      {
+        a.strip.map((s) => (
+          <span>
+            <Fragment set:html={icon("check")} />
+            {s}
+          </span>
+        ))
+      }
+    </div>
+
+    {
+      a.earlyVoice && (
+        <aside class="early-trust container" aria-label={a.earlyVoice.label}>
+          <img
+            src="/testimonial-kuhnert-800.webp"
+            alt="Carlo Kuhnert, Kuhnert Immobilien"
+            width="800"
+            height="471"
+            loading="lazy"
+            decoding="async"
+          />
+          <div>
+            <p class="eyebrow">{a.earlyVoice.eyebrow}</p>
+            <blockquote>{a.earlyVoice.quote}</blockquote>
+            <p>{a.earlyVoice.source}</p>
+          </div>
+          <a class="text-link" href="#stimmen">Kundenstimmen lesen</a>
+        </aside>
+      )
+    }
+
+    <!-- ============ Vorteile ============ -->
+    <section id="vorteile" class="section container">
+      <div class="split">
+        <div>
+          <p class="eyebrow">{a.benefits.eyebrow}</p>
+          <h2>{a.benefits.title[0]}<br /><em>{a.benefits.title[1]}</em></h2>
+          <p class="lead">{a.benefits.lead}</p>
+        </div>
+        <div class="network-art" aria-hidden="true">
+          <svg class="network-lines" viewBox="0 0 500 350">
+            <path d="M90 80C190 80 155 175 250 175S320 80 410 80M90 280C180 280 155 175 250 175S320 280 410 280"></path>
+          </svg>
+          {a.benefits.art.map((name, i) => <div class={`net-building n${i + 1}`} set:html={icon(name)} />)}
+          <div class="network-core"><Mark class="brand-mark" uid="dv-net" /></div>
+        </div>
+      </div>
+      <div class="benefits">
+        {
+          a.benefits.items.map((b) => (
+            <article>
+              <Fragment set:html={icon(b.icon)} />
+              <h3>{b.title}</h3>
+              <p>{b.text}</p>
+            </article>
+          ))
+        }
+      </div>
+      {
+        a.benefits.note && (
+          <div class="owner-benefit">
+            <strong>{a.benefits.note.title}</strong>
+            <p>{a.benefits.note.text}</p>
+          </div>
+        )
+      }
+    </section>
+
+    <!-- ============ Portal, with the clickable example ============ -->
+    <section id="portal" class="portal-section section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Digitaler Überblick</p>
+          <h2>{a.portal.title[0]}<br /><em>{a.portal.title[1]}</em></h2>
+          <p>Die nächste Abrechnung suchen? Probieren Sie den kurzen Beispielweg aus.</p>
+        </div>
+        <div class="portal-layout">
+          <div class="portal-demo">
+            <div class="portal-top">
+              <Mark class="brand-mark" uid="dv-portal" /><strong>Lieferstellenportal</strong><span class="demo-badge">Beispielansicht</span>
+            </div>
+            <div class="portal-tabs" role="tablist" aria-label="Beispielportal">
+              {
+                portalTabs.map((t, i) => (
+                  <button
+                    id={`portal-tab-${t.id}`}
+                    type="button"
+                    role="tab"
+                    aria-controls="portal-panel"
+                    aria-selected={i === 0 ? "true" : "false"}
+                    tabindex={i === 0 ? 0 : -1}
+                    data-tab={t.id}
+                  >
+                    {t.label}
+                  </button>
+                ))
+              }
+            </div>
+            <!-- First view rendered here; src/scripts/portal.ts takes over. -->
+            <div
+              id="portal-panel"
+              class="portal-panel"
+              role="tabpanel"
+              aria-labelledby="portal-tab-overview"
+              data-label={a.portal.units}
+              data-unit={a.portal.unit}
+              set:html={portalView("overview", a.portal.unit)}
+            />
+            <p class="portal-note">
+              Interaktive Beispielansicht · Keine echten Daten oder Übermittlung. Funktionen abhängig vom Versorgungspartner.
+            </p>
+          </div>
+          <div class="portal-features">
+            {
+              portalFeatures.map((f) => (
+                <article>
+                  <Fragment set:html={icon(f.icon)} />
+                  <div>
+                    <h3>{f.title}</h3>
+                    <p>{f.text}</p>
+                  </div>
+                </article>
+              ))
+            }
+            <p class="small-note">
+              Wir begleiten die Einrichtung. Portalumfang, Abrechnungstermine und Vertragsänderungen richten sich nach der
+              Vereinbarung mit dem Versorgungspartner.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ So starten wir ============ -->
+    <section id="ablauf" class="section process-section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">So starten wir</p>
+          <h2>Einfach starten.<br /><em>Klar begleitet.</em></h2>
+          <p>Vom ersten Gespräch zum geordneten Bestand – mit klaren nächsten Schritten.</p>
+        </div>
+        <div class="process-grid">
+          {
+            steps.map((s) => (
+              <article>
+                <span class="step-marker" set:html={icon(s.icon)} />
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </article>
+            ))
+          }
+        </div>
+        <div class="responsibility">
+          <div><span>Ihr Beitrag</span><strong>Unterlagen &amp; Freigaben.</strong></div>
+          <div><span>Unser Beitrag</span><strong>Prüfung, Abstimmung &amp; Begleitung.</strong></div>
+        </div>
+        <p class="small-note">Bestehende Laufzeiten bleiben berücksichtigt. Der Einstieg kann schrittweise erfolgen.</p>
+        <div class="clarity-grid">
+          <article>
+            <h3>Was kostet die Beratung?</h3>
+            <p>
+              Für unsere Beratung entstehen Ihnen keine Kosten. Bei erfolgreicher Vermittlung erhalten wir eine Provision
+              vom Energieversorger. Konditionen und Leistungsumfang besprechen wir transparent.
+            </p>
+          </article>
+          <article>
+            <h3>Wer kümmert sich worum?</h3>
+            <p>
+              Sie geben Unterlagen und Entscheidungen frei. Wir vergleichen, koordinieren und begleiten. Energieversorgung
+              und Lieferstellenportal stellt der jeweilige Versorgungspartner bereit.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Strategie: flexibler Preis / Festpreis ============ -->
+    <section id="strategie" class="section container">
+      <div class="strategy-heading">
+        <div>
+          <p class="eyebrow">Beschaffung mit Strategie</p>
+          <h2>Der Markt bewegt sich.<br /><em>Wir bleiben dran.</em></h2>
+        </div>
+        <p class="lead">{a.strategy.lead}</p>
+      </div>
+      <div class="price-models">
+        <article>
+          <p class="eyebrow">Flexibler Preis</p>
+          <h3>Marktbewegungen mitnehmen.</h3>
+          <p>Sinkt der Markt, können auch Ihre Beschaffungskosten sinken. Steigt er, tragen Sie die höheren Preise mit.</p>
+          <figure class="price-chart is-flex">
+            <svg
+              viewBox="0 0 360 170"
+              role="img"
+              aria-label="Szenario: Der flexible Energiepreis folgt einem möglichen sinkenden Marktverlauf, einschließlich zwischenzeitlicher Anstiege."
+            >
+              <path class="chart-grid" d="M44 35H322 M44 78H322 M44 122H322"></path>
+              <path class="chart-axis" d="M44 22V141H330"></path>
+              <text x="44" y="15">Energiepreis</text>
+              <path class="chart-market" d="M44 35 C72 30 88 54 111 48 S151 85 176 76 S213 110 237 99 S278 130 322 124"></path>
+              <circle class="chart-dot" cx="44" cy="35" r="4"></circle>
+              <text x="44" y="163">Heute</text>
+              <text x="322" y="163" text-anchor="end">Möglicher Verlauf</text>
+            </svg>
+            <figcaption><span class="legend-flex">Flexibler Preis im Marktszenario</span></figcaption>
+          </figure>
+          <div class="model-note">Preise können auch weiter steigen. Schwankungen tragen Sie mit.</div>
+        </article>
+        <article>
+          <p class="eyebrow">Festpreis</p>
+          <h3>Mit einem Preis planen.</h3>
+          <p>
+            Ein passendes Angebot sichert Ihren Energiepreis im vereinbarten Umfang. Das schafft eine feste Grundlage für
+            Ihre Planung.
+          </p>
+          <figure class="price-chart is-fixed">
+            <svg
+              viewBox="0 0 360 170"
+              role="img"
+              aria-label="Szenario: Ein heute vereinbarter Energiepreis bleibt konstant, während der mögliche Marktpreis steigt."
+            >
+              <path class="chart-grid" d="M44 35H322 M44 78H322 M44 122H322"></path>
+              <path class="chart-axis" d="M44 22V141H330"></path>
+              <text x="44" y="15">Energiepreis</text>
+              <path class="chart-market" d="M44 122 C76 127 85 111 110 114 S150 92 174 97 S208 67 234 76 S276 35 322 30"></path>
+              <path class="chart-fixed" d="M44 119 H322"></path>
+              <circle class="chart-dot" cx="44" cy="119" r="4"></circle>
+              <text x="44" y="163">Heute</text>
+              <text x="322" y="163" text-anchor="end">Möglicher Verlauf</text>
+            </svg>
+            <figcaption>
+              <span class="legend-solid">Vereinbarter Preis</span><span class="legend-dashed">Marktszenario</span>
+            </figcaption>
+          </figure>
+          <div class="model-note">Sinkt der Markt weiter, bleibt der vereinbarte Preis bestehen.</div>
+        </article>
+      </div>
+      <p class="chart-disclaimer">
+        Schematische Szenarien, keine aktuellen Kurse oder Prognosen. Gezeigt wird der Energiepreisanteil; Umfang und
+        Ausnahmen einer Preisgarantie richten sich nach dem Angebot.
+      </p>
+      <details class="strategy-details">
+        <summary>
+          Wie wir flexibel starten und später absichern können<span class="strategy-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="switch-strategy">
+          <div class="switch-title">
+            <p class="eyebrow">Eine mögliche Strategie</p>
+            <h3>Flexibel starten.<br /><em>Gezielt absichern.</em></h3>
+          </div>
+          <div class="switch-steps">
+            <div><strong>Flexibel einsteigen</strong><span>Bei hohem Preisniveau und erwarteter Entspannung.</span></div>
+            <div><strong>Markt beobachten</strong><span>Sinkende Preise und konkrete Festpreisangebote prüfen.</span></div>
+            <div>
+              <strong>In Festpreis wechseln</strong><span>Ein attraktives Niveau sichern, wenn steigende Preise erwartet werden.</span>
+            </div>
+          </div>
+          <p class="switch-note">
+            Den Tiefpunkt kennt man erst im Rückblick. Wir prüfen Angebote und Prognosen fortlaufend und stimmen den
+            Wechsel mit Ihnen ab – abhängig von Vertragslaufzeit und Wechselmöglichkeiten.
+          </p>
+        </div>
+      </details>
+      <div class="green-energy">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M38 7C20 5 8 13 9 27c1 12 16 16 24 5C38 25 35 16 38 7Z M8 42c5-13 12-22 22-27"></path>
+        </svg>
+        <div>
+          <p class="eyebrow">Grüne Energie auf Wunsch</p>
+          <h3>Ökostrom &amp; Biogas. Passend zu Ihren Zielen.</h3>
+          <p>{a.strategy.green}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Kundenstimmen ============ -->
+    {
+      a.voices && (
+        <section id="stimmen" class="section reviews-wrap">
+          <div class="container">
+            <div class="section-heading">
+              <p class="eyebrow">Kundenstimmen</p>
+              <h2>Echte Stimmen.<br /><em>Aus der Verwaltung.</em></h2>
+              <p>So erleben Hausverwaltungen die Zusammenarbeit mit uns im Alltag.</p>
+            </div>
+            <div class="reviews">
+              {voices.map((v) => (
+                <figure class="review">
+                  <h3 class="review-title">
+                    {v.title[0]}
+                    <br />
+                    {v.title[1]}
+                  </h3>
+                  <img
+                    src={`/${v.img}-800.webp`}
+                    srcset={`/${v.img}-800.webp 800w, /${v.img}.webp 1400w`}
+                    sizes="(max-width: 820px) 92vw, 600px"
+                    width="800"
+                    height={v.height}
+                    alt={v.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="review-copy">
+                    <span class="quote-mark" aria-hidden="true">“</span>
+                    <blockquote>{v.quote}</blockquote>
+                    <figcaption>
+                      <strong>{v.name}</strong>
+                      <span>{v.from}</span>
+                    </figcaption>
+                  </div>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    <!-- ============ Team ============ -->
+    <section id="team" class="section team container">
+      <div class="team-photo">
+        <img
+          src="/team-800.webp"
+          srcset="/team-800.webp 800w, /team.webp 1254w"
+          sizes="(max-width: 820px) 92vw, 520px"
+          width="800"
+          height="800"
+          alt="Joshua de Buhr und Ben Siefkes, Ihre Ansprechpartner bei Domvesta"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="photo-caption">Joshua de Buhr <span>&amp;</span> Ben Siefkes</div>
+      </div>
+      <div class="team-copy">
+        <p class="eyebrow">Das Team hinter <span class="brand-name">Domvesta</span></p>
+        <h2>Zwei Köpfe.<br /><em>Eine feste Anlaufstelle.</em></h2>
+        <p class="lead">
+          Wir sind Joshua und Ben. Wenn eine Rechnung fehlt oder eine Entscheidung ansteht, wissen Sie, wen Sie anrufen.
+        </p>
+        <p>
+          Wir hören zu, erklären Ihre Möglichkeiten und kümmern uns um die Abstimmung mit dem Versorger. Auch dann, wenn
+          der Vertrag längst läuft.
+        </p>
+        <p>Sie erhalten eine klare Empfehlung. Die Entscheidung treffen wir gemeinsam mit Ihnen.</p>
+        <div class="team-names">
+          <div><strong>Joshua de Buhr</strong><span>Ihr Ansprechpartner bei Domvesta</span></div>
+          <div><strong>Ben Siefkes</strong><span>Ihr Ansprechpartner bei Domvesta</span></div>
+        </div>
+        <a class="text-link" {...ctaLink}>Lernen wir uns kennen</a>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="section faq container">
+      <div>
+        <p class="eyebrow">Gut zu wissen</p>
+        <h2>Ihre Fragen.<br /><em>Klare Antworten.</em></h2>
+        <p>Und wenn noch etwas offen bleibt:<br />Wir sprechen gern mit Ihnen.</p>
+      </div>
+      <div class="faq-list">
+        {
+          a.faq.map((f) => (
+            <details>
+              <summary>
+                {f.q}
+                <span />
+              </summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- ============ Kontakt ============ -->
+    <section id="kontakt" class="contact">
+      <div class="container">
+        <div class="contact-top">
+          <div>
+            <p class="eyebrow">Lernen wir uns kennen.</p>
+            <h2>{a.contact.title[0]}<br /><em>{a.contact.title[1]}</em></h2>
+            <p>{a.contact.text}</p>
+            <div class="actions">
+              <a class="button" {...ctaLink}>Erstgespräch vereinbaren</a><span>Persönlich. Verständlich. Auf Augenhöhe.</span>
+            </div>
+          </div>
+          <EnergyOrb />
+        </div>
+        <div class="contact-links">
+          <a href={`mailto:${mail}`}><span>Lieber schreiben?</span>{mail}</a>
+          <a href={phone.href}><span>Lieber telefonieren?</span>{phone.label}</a>
+          <a href={whatsapp.href} target="_blank" rel="noopener"><span>Lieber per WhatsApp?</span>Nachricht an Ben</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Site>
