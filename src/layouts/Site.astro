@@ -70,9 +70,7 @@ const navLinks = [
       <div class="container header-inner">
         <a class="brand" href="/" aria-label="Domvesta Startseite"><Mark class="brand-mark" uid="dv-head" /><span>Domvesta</span></a>
         {
-          home ? (
-            <span class="entry-label">Strom &amp; Gas</span>
-          ) : (
+          !home && (
             <>
               <button class="menu-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-nav">
                 <span />
