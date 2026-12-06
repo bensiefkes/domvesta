@@ -22,7 +22,7 @@ export interface Audience {
   description: string;
   /** Link zur jeweils anderen Zielgruppe, rechts in der Navigation. */
   other: { href: string; label: string };
-  hero: { title: Heading; text: string; cta: string; note: string };
+  hero: { title: Heading; text: string; cta: string };
   /** Die drei Stichworte unter dem Hero. */
   strip: [string, string, string];
   /** Kurzes Zitat direkt unter dem Hero (nur Hausverwaltungen). */
@@ -66,7 +66,6 @@ export const hausverwaltungen: Audience = {
     title: ["Energie bündeln.", "Verwaltung entlasten."],
     text: "Verspätete Abrechnungen. Unangenehme Rückfragen von Eigentümern. Wir übernehmen die Kommunikation mit dem Energieversorger, bündeln Ihre Lieferstellen in einem Portal und prüfen bessere Konditionen. Sie gewinnen Zeit für Ihre Eigentümer.",
     cta: "Erstgespräch vereinbaren",
-    note: "Unverbindlich kennenlernen. Ziele klären. Nächste Schritte festlegen.",
   },
   strip: ["Ein Portal für Ihren Bestand", "Persönlich betreut", "Mitwirkung vergüten"],
   earlyVoice: {
@@ -159,7 +158,6 @@ export const gewerbe: Audience = {
     title: ["Bündel­konditionen", "für den Mittelstand."],
     text: "Mehrere Standorte. Ein erheblicher Kostenfaktor: Energie. Wir bündeln Ihren Strom- und Gasbedarf mit dem weiterer Unternehmen und verhandeln mit Versorgern über bessere Konditionen. Damit mehr Budget für Ihr Geschäft bleibt.",
     cta: "Konditionen prüfen lassen",
-    note: "Aktuelle Abrechnungen genügen für den Einstieg. Persönlich und unverbindlich.",
   },
   strip: ["Gebündelt einkaufen", "Alle Standorte im Blick", "Persönlich betreut"],
   benefits: {
