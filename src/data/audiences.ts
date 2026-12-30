@@ -3,19 +3,19 @@ export const hausverwaltungen = {
   "intro": "Die Jahresabrechnung ist fast fertig. Nur die Rechnung für den Allgemeinstrom fehlt. Gleichzeitig fragt ein Eigentümer, warum der Gasabschlag gestiegen ist. Wir kümmern uns um beides.",
   "steps": [
     [
+      "Strom und Gas bündeln",
+      "Wir bündeln den Energiebedarf vieler Hausverwaltungen und Unternehmen. Durch die größere Einkaufsmenge können wir für Ihre Eigentümergemeinschaften bessere Konditionen aushandeln."
+    ],
+    [
+      "Alle Unterlagen in einem Portal",
+      "Wir führen alle Ihre Liegenschaften in einem digitalen Lieferstellenportal zusammen. Dort finden Sie Verträge und Rechnungen nach Objekt sortiert. So haben Sie die Unterlagen für die Jahresabrechnung schnell zur Hand."
+    ],
+    [
       "Rückfragen klären",
-      "Wir fordern die Rechnung an und klären mit dem Versorger, wie der neue Abschlag zustande kommt. Sie erhalten den Beleg und eine verständliche Antwort für Ihre Eigentümer."
-    ],
-    [
-      "Unterlagen digital bündeln",
-      "Ein Versorger schickt Briefe, der nächste E-Mails. Wir führen die Unterlagen in einem Portal zusammen. Dort finden Sie Verträge und Rechnungen nach Liegenschaft sortiert."
-    ],
-    [
-      "Gemeinsam einkaufen",
-      "Wir bündeln den Strom- und Gasbedarf mehrerer Hausverwaltungen und Unternehmen. Das gibt uns mehr Gewicht, wenn wir für Ihre Eigentümergemeinschaften mit den Versorgern verhandeln."
+      "Warum ist der Gasabschlag gestiegen? Wir klären das direkt mit dem Versorger. Sie erhalten eine kurze Erklärung, die Sie an den Eigentümer weiterleiten können."
     ]
   ],
-  "portal": "Für die nächste Jahresabrechnung wählen Sie die Liegenschaft aus und laden die Strom- und Gasrechnungen herunter. Zählerstände melden Sie direkt im Portal.",
+  "portal": "Statt Briefe und E-Mails zu durchsuchen, wählen Sie einfach die Liegenschaft aus. Dort finden Sie alle Verträge und Rechnungen für Strom und Gas. Änderungen erledigen Sie selbst im Portal oder gemeinsam mit uns.",
   "addition": [
     "Wie kommt eine neue Liegenschaft dazu?",
     "Eine Nachricht an uns genügt. Wir prüfen die Vertragslaufzeiten, stimmen den Lieferbeginn mit dem Versorger ab und begleiten die Aufnahme ins Portal."
@@ -23,12 +23,12 @@ export const hausverwaltungen = {
   "team": "Vor der Eigentümerversammlung ist noch eine Frage zur Gasrechnung offen? Rufen Sie uns an. Wir haken beim Versorger nach und bleiben bis zur Klärung dran.",
   "question": [
     "Was passiert, wenn eine Abrechnung fehlt?",
-    "Nennen Sie uns die Liegenschaft und den Abrechnungszeitraum. Wir fordern den Beleg beim Versorger an, fassen bei Bedarf nach und geben Ihnen Bescheid, sobald er vorliegt."
+    "Nennen Sie uns die Liegenschaft und den Abrechnungszeitraum. Wir fordern die fehlende Rechnung beim Versorger an und geben Ihnen Bescheid, sobald sie im Portal vorliegt."
   ],
   "contact": "Welche Aufgabe rund um Strom und Gas kostet Ihr Team am meisten Zeit? Im ersten Gespräch klären wir, was wir Ihnen abnehmen können.",
   "page": "hausverwaltungen",
   "title": "Domvesta – Energie für Hausverwaltungen",
-  "summary": "Wir bündeln Strom und Gas für Ihre Liegenschaften. Rechnungen und Verträge finden Sie in einem Portal. Die Kommunikation mit den Versorgern übernehmen wir.",
+  "summary": "Wir bündeln Strom und Gas für Ihre Liegenschaften bei einem Versorger. Alle Rechnungen und Verträge finden Sie in einem Portal. Rückfragen klären wir für Sie.",
   "tag": "Für Hausverwaltungen",
   "heading": [
     "Weniger Papier.",
@@ -38,19 +38,19 @@ export const hausverwaltungen = {
 
 export const gewerbe = {
   "label": "Energie im Betrieb",
-  "intro": "Warum kostet die Kilowattstunde Strom in der Filiale mehr als in der Zentrale? Wir vergleichen die Verträge Ihrer Standorte und prüfen, wann sich ein gemeinsamer Einkauf lohnt.",
+  "intro": "Ihr Versorger kündigt höhere Strompreise an. Geht das auch günstiger? Während Sie auf einen Rückruf warten, sucht Ihre Buchhaltung die letzten Rechnungen aller Standorte zusammen.",
   "steps": [
     [
-      "Einkaufskraft bündeln",
-      "Wir verhandeln die Strom- und Gaspreise für mehrere Unternehmen gemeinsam. So kann auch eine kleine Filiale von Bündelkonditionen profitieren."
+      "Günstigere Preise verhandeln",
+      "Wir bündeln den Energiebedarf Ihres Betriebs mit dem anderer Unternehmen und Hausverwaltungen. So verhandeln wir Sonderkonditionen für Ihren Rahmenvertrag. Für jeden Standort rechnen wir vor, ob und wie viel Sie sparen können."
     ],
     [
-      "Ersparnis prüfen",
-      "Was hätte Ihr letzter Jahresverbrauch zu den neuen Konditionen gekostet? Wir rechnen es für jeden Standort durch. So sehen Sie, wo Sie sparen können."
+      "Zeit für den Betrieb gewinnen",
+      "Wir klären für Sie, warum sich ein Abschlag geändert hat, und melden neue Standorte beim Versorger an. Auch bei weiteren Fragen übernehmen wir die Abstimmung und halten Sie auf dem Laufenden."
     ],
     [
       "Buchhaltung entlasten",
-      "Ihre Buchhaltung findet Verträge und Rechnungen im Portal nach Standort sortiert. So muss sie die Belege nicht mehr bei jeder Filiale einzeln anfordern."
+      "Im Lieferstellenportal findet Ihre Buchhaltung die Rechnungen aller Standorte nach Zeitraum sortiert. So muss sie die Unterlagen nicht mehr bei jeder Filiale einzeln anfordern."
     ]
   ],
   "portal": "Zum Monatsabschluss fehlt die Stromrechnung einer Filiale? Ihre Buchhaltung kann sie direkt im Portal abrufen. Liegt sie noch nicht vor, haken wir beim Versorger nach.",

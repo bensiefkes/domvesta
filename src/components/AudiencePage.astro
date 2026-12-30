@@ -81,7 +81,9 @@ if (!home) questions.splice(3, 0, [
 <h2>Alle {unit}.<br><em>Ein Portal.</em></h2>
  <p id="portal-summary">{a.portal}</p>
  <div class="smallfaq">
-<details><summary>Was lässt sich im Portal erledigen?<svg class="ic ic-plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>Sie finden Dokumente je Lieferstelle, melden Zählerstände oder ändern Abschläge und Rechnungsdaten. Der genaue Umfang hängt vom Versorgungspartner ab.</p></details>
+<details><summary>Was lässt sich im Portal erledigen?<svg class="ic ic-plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>{hv
+  ? "Sie können Zählerstände melden, Abschläge anpassen oder ein SEPA-Mandat ändern. Wenn Sie dabei Hilfe brauchen, rufen Sie uns einfach an."
+  : "Sie finden Dokumente je Lieferstelle, melden Zählerstände oder ändern Abschläge und Rechnungsdaten. Der genaue Umfang hängt vom Versorgungspartner ab."}</p></details>
 <details><summary>{a.addition[0]}<svg class="ic ic-plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><p>{a.addition[1]}</p></details></div></div>
  <div class="demo reveal">
 <div class="portal-film" role="group" aria-label="Video zum Lieferstellenportal">
@@ -151,16 +153,15 @@ if (!home) questions.splice(3, 0, [
   </div>
   <div class="price-explainer reveal" id="price-explainer" aria-live="polite" aria-atomic="true">
     <div data-copy="spot">
-      <h3>Erst flexibel, dann fest.</h3>
-      <p>Am Spotmarkt sinkt Ihr Energiepreis mit dem Markt, kann aber auch wieder steigen. Wir beobachten den Markt und prüfen Festpreisangebote. Erreicht ein Angebot Ihren Zielpreis, entscheiden Sie, ob Sie es annehmen.</p>
+      <h3>Der Markt fällt.</h3>
+      <p>Wir starten am Spotmarkt. Dort sinkt Ihr Energiepreis mit dem Markt, kann aber auch wieder steigen. Wir beobachten die Preise täglich. Sobald ein Festpreisangebot Ihren Zielpreis erreicht, sichern wir ihn mit Ihrer Zustimmung für die vereinbarte Laufzeit.</p>
     </div>
     <div data-copy="fix" hidden>
-      <h3>Jetzt den Festpreis sichern.</h3>
-      <p>Passt das Angebot, können Sie den Energiepreis direkt für die vereinbarte Laufzeit sichern. Das gibt Ihnen auch bei unsicherer Marktlage Planungssicherheit. Ihr Energiepreis bleibt gleich, auch wenn der Marktpreis steigt. Von späteren Preissenkungen profitieren Sie in dieser Zeit nicht.</p>
+      <h3>Der Markt steigt.</h3>
+      <p>Wir empfehlen, den Energiepreis frühzeitig zu sichern. Dafür holen wir sofort Festpreisangebote ein. Wenn Sie zustimmen, bleibt Ihr Energiepreis für die vereinbarte Laufzeit gleich, auch wenn die Marktpreise weiter steigen oder wieder fallen.</p>
     </div>
   </div>
   <div class="extra">
-    <p>Der Wechsel vom Spotmarkt zum Festpreis hängt vom Liefervertrag ab. Netzentgelte, Steuern und Umlagen können sich bei beiden Modellen ändern.</p>
     <strong>Ökostrom und Biogas auf Wunsch</strong><p>Anteile, Herkunftsnachweise, Verfügbarkeit und Konditionen prüfen wir gemeinsam mit dem Versorger.</p>
   </div>
 </section>
