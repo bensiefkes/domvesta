@@ -1,4 +1,5 @@
 /* Hero and scroll-linked imagery */
+.hausverwaltungen .hero h1{line-height:1.15}
 .footline{justify-content:flex-start;gap:clamp(.85rem,2.4vw,2rem)}
 .motion{order:-1}
 .teamimg{overflow:hidden;border-radius:1.4rem}
@@ -16,8 +17,7 @@
 }
 
 /* An illustrative, switchable price curve */
-.price .extra strong{display:block;margin-top:1.6rem}
-.price .extra p:first-child{margin:0;max-width:65rem;font-size:.94rem}
+.price .extra strong{display:block}
 .price-explainer p{margin:.75rem 0 0;max-width:37rem;color:var(--dim);line-height:1.62;letter-spacing:-.012em}
 .market-chart{position:relative;isolation:isolate;width:100%;min-width:0;background:radial-gradient(ellipse at 75% 37%,#332c42,transparent 71%),linear-gradient(148deg,#211f31,#161421 70%);border-radius:24px;color:#fffcf6;padding:clamp(1rem,2.45vw,2.25rem);box-shadow:0 12px 30px -17px #20152a58,inset 0 0 0 1px #ffffff10}
 .market-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;border-radius:99px;background:#0b0b1699;box-shadow:inset 0 0 0 1px #ffffff24;padding:5px}
