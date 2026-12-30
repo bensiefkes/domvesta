@@ -36,9 +36,9 @@ const playBtn=$('.motion'),sky=$('.energy'),map=$('.net canvas');
 let skyVisible=true,mapVisible=false,raf=0,prev=0,elapsed=0,dirty=true,scrollDirty=true;
 const tau=Math.PI*2;
 const dim=new Map();
+const pixelRatio=width=>Math.min(devicePixelRatio||1,width>780?1.55:2);
 function resizeCanvas(c){
- const rect={width:c.clientWidth,height:c.clientHeight},D=Math.min(devicePixelRatio||1,rect.width>780?1.55:2);
- const w=Math.round(rect.width),h=Math.round(rect.height);
+ const w=c.clientWidth,h=c.clientHeight,D=pixelRatio(w);
  c.width=Math.floor(w*D);c.height=Math.floor(h*D);
  const ctx=c.getContext('2d');ctx.setTransform(D,0,0,D,0,0);
  const box={ctx,w,h,D};dim.set(c,box);return box
@@ -59,10 +59,18 @@ function bez(p,t){
  const a=1-t;return [a*a*a*p[0]+3*a*a*t*p[2]+3*a*t*t*p[4]+t*t*t*p[6],a*a*a*p[1]+3*a*a*t*p[3]+3*a*t*t*p[5]+t*t*t*p[7]]
 }
 function line(c,p,color,lw){c.lineWidth=lw;c.strokeStyle=color;c.beginPath();c.moveTo(...p.slice(0,2));c.bezierCurveTo(...p.slice(2));c.stroke()}
-let arcs=[],anchors=[],still;
+let arcs=[],anchors=[];
+// Keep the building's light trails on a persistent layer behind the moving sparks.
+// The home film retains its single, scroll-linked canvas.
+const still=document.createElement('canvas');
+if(!film){
+ still.className='energy';
+ still.setAttribute('aria-hidden','true');
+ sky.before(still);
+}
 function compose(){
  const {w,h,D}=resizeCanvas(sky);
- still=document.createElement('canvas');still.width=sky.width;still.height=sky.height;
+ still.width=sky.width;still.height=sky.height;
  const g=still.getContext('2d');g.scale(D,D);g.lineCap='round';
  const isHome=body.classList.contains('home'),small=narrow.matches;
  let routes;
@@ -100,7 +108,8 @@ function compose(){
  anchors.forEach(([x,y])=>{light(g,x,y,45*scale,.85);colorDot(g,x,y,4.4*scale,'#ffcc7c');colorDot(g,x,y,2.7*scale,'white')})
 }
 function drawSky(t){
- const {ctx:c,w,h}=dim.get(sky);c.clearRect(0,0,w,h);c.drawImage(still,0,0,w,h);
+ const {ctx:c,w,h}=dim.get(sky);c.clearRect(0,0,w,h);
+ if(film)c.drawImage(still,0,0,w,h);
  c.globalCompositeOperation='lighter';
  arcs.forEach(({p,j,strength},i)=>{
   let f=(t*(.108+.028*(j%3))+i*.376)%1;
@@ -214,7 +223,7 @@ const progressEl=$('.pageprogress'),scene=$('.scenery'),gem=$('.ringlogo'),tiles
 const team=$('.teamimg'),teamPhoto=$('img',team);
 function handleScroll(){
  const y=Math.max(0,scrollY),step=clamp(y/Math.max(1,document.documentElement.scrollHeight-innerHeight));
- const shift=paused?0:Math.min(y,hero.offsetHeight)*.15;
+ const shift=film&&!paused?Math.min(y,hero.offsetHeight)*.15:0;
  const shifts=tiles.map(panel=>{
    const rect=panel.getBoundingClientRect();
    return paused?0:clamp((innerHeight-rect.top)/(innerHeight+rect.height))-.5
@@ -227,14 +236,19 @@ function handleScroll(){
  }
  bar.classList.toggle('scrolled',y>35);
  progressEl.style.transform='scaleX('+step+')';
- if(skyVisible){scene.style.transform=sky.style.transform='translate3d(0,'+shift+'px,0) scale('+(1+shift*.00055)+')'}
+ if(film&&skyVisible){scene.style.transform=sky.style.transform='translate3d(0,'+shift+'px,0) scale('+(1+shift*.00055)+')'}
  photoLayers.forEach((img,i)=>{img.style.setProperty('--shift',(shifts[i]*10)+'%');img.style.setProperty('--enlarge',paused?'1':'1.115')});
 }
 function request(){if(!raf&&!document.hidden)raf=requestAnimationFrame(tick)}
 function tick(time){
  raf=0;
  if(scrollDirty){scrollDirty=false;handleScroll()}
- if(dirty){compose();resizeCanvas(map);dirty=false}
+ if(dirty){
+  // An accordion or a resized network graphic must not reset the hero canvases.
+  const size=dim.get(sky);
+  if(!size||size.w!==sky.clientWidth||size.h!==sky.clientHeight||size.D!==pixelRatio(size.w))compose();
+  resizeCanvas(map);dirty=false
+ }
  if(!paused){
   if(prev)elapsed+=Math.min(.055,(time-prev)/1000);
   displayPhase+=(phase-displayPhase)*.07;
