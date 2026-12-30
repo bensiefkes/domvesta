@@ -4,11 +4,11 @@ export const hausverwaltungen = {
   "steps": [
     [
       "Strom und Gas bündeln",
-      "Wir bündeln den Strom- und Gasbedarf Ihrer Liegenschaften mit dem anderer Hausverwaltungen und Unternehmen. So verhandeln wir für Ihre Eigentümergemeinschaften die Preise für Allgemeinstrom und Heizgas."
+      "Wir bündeln den Energiebedarf vieler Hausverwaltungen und Unternehmen. Durch die größere Einkaufsmenge können wir für Ihre Eigentümergemeinschaften bessere Konditionen aushandeln."
     ],
     [
       "Alle Unterlagen in einem Portal",
-      "Wir bringen alle Liegenschaften und die zugehörigen Dokumente in ein Lieferstellenportal. Für die Jahresabrechnung wählen Sie die Liegenschaft aus und laden die Rechnung für den Allgemeinstrom direkt herunter."
+      "Wir führen alle Ihre Liegenschaften in einem digitalen Lieferstellenportal zusammen. Dort finden Sie Verträge und Rechnungen nach Objekt sortiert. So haben Sie die Unterlagen für die Jahresabrechnung schnell zur Hand."
     ],
     [
       "Rückfragen klären",
@@ -46,7 +46,7 @@ export const gewerbe = {
     ],
     [
       "Zeit für den Betrieb gewinnen",
-      "Wir übernehmen den Kontakt zum Versorger und klären, warum der Preis steigt. Wir haken nach, bis Sie eine Antwort haben. So bleibt Ihnen die Warteschleife erspart."
+      "Wir klären für Sie, warum sich ein Abschlag geändert hat, und melden neue Standorte beim Versorger an. Auch bei weiteren Fragen übernehmen wir die Abstimmung und halten Sie auf dem Laufenden."
     ],
     [
       "Buchhaltung entlasten",
