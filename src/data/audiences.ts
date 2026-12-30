@@ -4,15 +4,15 @@ export const hausverwaltungen = {
   "steps": [
     [
       "Strom und Gas bündeln",
-      "Wir prüfen die Verträge Ihrer Liegenschaften und bündeln den Energiebedarf mehrerer Hausverwaltungen und Unternehmen. So haben wir mehr Gewicht, wenn wir für Ihre Eigentümergemeinschaften verhandeln."
+      "Wir bündeln den Strom- und Gasbedarf Ihrer Liegenschaften mit dem anderer Hausverwaltungen und Unternehmen. So verhandeln wir für Ihre Eigentümergemeinschaften die Preise für Allgemeinstrom und Heizgas."
     ],
     [
-      "Den Wechsel organisieren",
-      "Wir bringen Ihre Liegenschaften Schritt für Schritt zu einem Versorger. Damit Sie die Rechnungen für die Jahresabrechnung rechtzeitig im Portal haben, behalten wir die Fristen im Blick."
+      "Alle Unterlagen in einem Portal",
+      "Wir bringen alle Liegenschaften und die zugehörigen Dokumente in ein Lieferstellenportal. Für die Jahresabrechnung wählen Sie die Liegenschaft aus und laden die Rechnung für den Allgemeinstrom direkt herunter."
     ],
     [
       "Rückfragen klären",
-      "Auch nach dem Wechsel übernehmen wir den Kontakt zum Versorger. Wir fordern die fehlende Stromrechnung an und klären, warum der Gasabschlag gestiegen ist. Unsere Antwort können Sie direkt an den Eigentümer weiterleiten."
+      "Warum ist der Gasabschlag gestiegen? Wir klären das direkt mit dem Versorger. Sie erhalten eine kurze Erklärung, die Sie an den Eigentümer weiterleiten können."
     ]
   ],
   "portal": "Statt Briefe und E-Mails zu durchsuchen, wählen Sie einfach die Liegenschaft aus. Dort finden Sie alle Verträge und Rechnungen für Strom und Gas. Änderungen erledigen Sie selbst im Portal oder gemeinsam mit uns.",
@@ -38,19 +38,19 @@ export const hausverwaltungen = {
 
 export const gewerbe = {
   "label": "Energie im Betrieb",
-  "intro": "Der Stromvertrag der Filiale läuft im Frühjahr aus, der fürs Lager erst im Herbst. Wir prüfen Ihre Verträge und führen Ihre Standorte Schritt für Schritt in einem Rahmenvertrag zusammen.",
+  "intro": "Ihr Versorger kündigt höhere Strompreise an. Geht das auch günstiger? Während Sie auf einen Rückruf warten, sucht Ihre Buchhaltung die letzten Rechnungen aller Standorte zusammen.",
   "steps": [
     [
-      "Einkaufskraft bündeln",
-      "Wir bündeln den Strom- und Gasbedarf Ihrer Standorte mit dem anderer Unternehmen und Hausverwaltungen. Durch die größere Einkaufsmenge können wir bei den Versorgern Bündelkonditionen für Ihren Betrieb aushandeln."
+      "Günstigere Preise verhandeln",
+      "Wir bündeln den Energiebedarf Ihres Betriebs mit dem anderer Unternehmen und Hausverwaltungen. So verhandeln wir Sonderkonditionen für Ihren Rahmenvertrag. Für jeden Standort rechnen wir vor, ob und wie viel Sie sparen können."
     ],
     [
-      "Ersparnis prüfen",
-      "Was hätte Ihr letzter Jahresverbrauch zu den neuen Konditionen gekostet? Wir rechnen es für jeden Standort durch. So sehen Sie, wo Sie sparen können."
+      "Zeit für den Betrieb gewinnen",
+      "Wir übernehmen den Kontakt zum Versorger und klären, warum der Preis steigt. Wir haken nach, bis Sie eine Antwort haben. So bleibt Ihnen die Warteschleife erspart."
     ],
     [
       "Buchhaltung entlasten",
-      "Ihre Buchhaltung findet Verträge und Rechnungen im Portal nach Standort sortiert. So muss sie die Belege nicht mehr bei jeder Filiale einzeln anfordern."
+      "Im Lieferstellenportal findet Ihre Buchhaltung die Rechnungen aller Standorte nach Zeitraum sortiert. So muss sie die Unterlagen nicht mehr bei jeder Filiale einzeln anfordern."
     ]
   ],
   "portal": "Zum Monatsabschluss fehlt die Stromrechnung einer Filiale? Ihre Buchhaltung kann sie direkt im Portal abrufen. Liegt sie noch nicht vor, haken wir beim Versorger nach.",
