@@ -137,8 +137,10 @@
 }
 @media(max-width:1059px){
  .guide-docked .bar .book{margin-right:83px}
- .guide-docked .guide-toggle span{font-size:21px;padding:4px 8px;box-shadow:none;background:transparent;color:var(--ink)}
- .guide-docked .guide-toggle .mascot{width:81px;margin-bottom:-7px;filter:none}
+ /* Keep the same canvas size in flight and ease into the smaller header icon. */
+ .guide-docked .guide-toggle .mascot{transform:scale(.827);filter:none}
+ .guide-toggle span{transition:background .2s,color .2s,transform .25s ease}
+ .guide-docked .guide-toggle span{font-size:21px;padding:4px 8px;box-shadow:none;background:transparent;color:var(--ink);transform:translateY(-6px)}
 
 }
 @media(max-width:540px){
