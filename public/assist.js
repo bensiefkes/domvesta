@@ -187,37 +187,62 @@ book.setAttribute('aria-label','Termin buchen');
 let lastY=scrollY,lastTime=0,t=0,lastPaint=-100,v=0;
 let paused=body.classList.contains('paused'),open=false,dirty=true,raf=0,hidden=false;
 let destX=0,destY=0,destScale=1,x,y,scale,hover=false;
-let parked=false,byTitle=false,followUntil=0,landmark=null;
+let parked=false,byTitle=false,followUntil=0;
+let station=null,flight=null;
+function moveMobile(dt){
+ if(flight){
+   // Track a moving destination, but only inherit its full motion on landing.
+   flight.elapsed+=dt;
+   const p=clamp(flight.elapsed/flight.duration);
+   const k=p*p*(3-2*p);
+   x=flight.x+(destX-flight.x)*k;
+   y=flight.y+(destY-flight.y)*k;
+   scale=flight.scale+(destScale-flight.scale)*k;
+   if(p===1)flight=null;
+ }else if(byTitle){
+   // Stay exactly beside the text, including during its reveal animation.
+   x=destX;y=destY;scale=destScale;
+ }else{
+   // Ease viewport changes such as the mobile browser toolbar sliding away.
+   const k=1-Math.exp(-dt*13);
+   x+=k*(destX-x);
+   y+=k*(destY-y);
+   scale=Math.abs(destScale-scale)<.001?destScale:scale+k*(destScale-scale);
+ }
+}
 function locate(){
  const w=document.documentElement.clientWidth,h=innerHeight;
- const delta=scrollY-lastY;
+ const delta=scrollY-lastY,previousY=destY;
  lastY=scrollY;
- if(!paused&&Math.abs(delta)>0)v=clamp(v+delta*.011,-1,1);
  const small=compact.matches;
+ if(small)v=0;
+ else if(!paused&&Math.abs(delta)>0)v=clamp(v+delta*.011,-1,1);
+ // Require a little more room to enter a stop than to stay there.
+ const inset=el=>small&&station!==el?14:0;
  const r=hero.getBoundingClientRect();
  const top=bar.getBoundingClientRect().bottom;
  const foot=footer.getBoundingClientRect();
- const end=foot.bottom<=h+54||contact.getBoundingClientRect().top<h*.46;
+ const end=foot.bottom<=h+54-inset(footer)||contact.getBoundingClientRect().top<h*.46-inset(footer);
  const pricing=price?.getBoundingClientRect();
- const buying=pricing&&pricing.top<h*.75&&pricing.bottom>h*.25;
+ const buying=pricing&&pricing.top<h*.75-inset(price)&&pricing.bottom>h*.25+inset(price);
  const reviews=faces?.getBoundingClientRect();
  const edge=(w-Math.min(.873*w,1320))/2;
  const titleScale=clamp(w/1330,.74,1);
  let spot=null;
  for(const el of stops){
    const lines=el.getClientRects(),line=lines[lines.length-1];
-   if(!line||line.top<top+6||line.top>h-77)continue;
+   if(!line||line.top<top+6+inset(el)||line.top>h-77-inset(el))continue;
    const size=Math.min(titleScale,(w-line.right-16)/102);
    if(size<.6)continue;
    const cx=line.right+size*52+clamp(w*.01,7,17);
    const cy=line.top+Math.max(line.height*.5+7*size,51*size);
-   if(cy>h-58*size||cx+49*size>w-3)continue;
+   if(cy>h-58*size-inset(el)||cx+49*size>w-3)continue;
    spot={el,cx,cy,size};
    break;
  }
  if(price&&w<900&&buying){
    const title=q('.price-explainer').getBoundingClientRect();
-   if(title.top>=top-24&&title.top<=h-38){
+   if(title.top>=top-24+inset(price)&&title.top<=h-38-inset(price)){
      spot={el:price,cx:title.left+35,cy:clamp(title.top+42,top+42,h-44),size:.74};
    }
  }
@@ -225,11 +250,11 @@ function locate(){
  parked=false;
  if(byTitle){
    // Once landed, keep the same relative position as the line moves.
-   if(landmark===spot.el&&!paused&&Math.abs(delta)<h*.35)y+=spot.cy-destY;
+   if(!small&&station===spot.el&&!paused&&Math.abs(delta)<h*.35)y+=spot.cy-destY;
    destScale=spot.size;
    destX=spot.cx;
    destY=spot.cy;
- }else if(r.bottom>h*.46){
+ }else if(r.bottom>h*.46+inset(hero)){
    // Lift off from the bottom right and rise along the outside of the intro.
    const flying=clamp((h*.94-r.bottom)/(h*.46));
    destScale=small?(w<380||h<650?.78:.89):1.08;
@@ -253,9 +278,17 @@ function locate(){
    destX=left?Math.min(edge*.50,95):w-Math.min(edge*.50,95);
    destY=buying?h-99:team.getBoundingClientRect().top<h*.55?h*.73:h*.62;
  }
- landmark=byTitle?spot.el:null;
+ const next=byTitle?spot.el:parked?bar:end?footer:hero;
+ if(paused||x===undefined){
+   x=destX;y=destY;scale=destScale;flight=null;
+ }else if(!small){
+   flight=null;
+ }else if(next!==station||Math.abs(destY-previousY)>h*.35){
+   const distance=Math.hypot(destX-x,destY-y);
+   flight={x,y,scale,elapsed:0,duration:clamp(.22+distance*.00032,.24,.46)};
+ }
+ station=next;
  body.classList.toggle('guide-docked',parked);
- if(paused||x===undefined){x=destX;y=destY;scale=destScale}
  hidden=bar.classList.contains('opened') || !!document.activeElement?.matches('input,textarea,[contenteditable=true]');
  guide.hidden=hidden;
  if(hidden&&open)setContact(false);
@@ -267,18 +300,28 @@ function tick(time){
  lastTime=time;
  if(dirty||time<followUntil){dirty=false;locate()}
  if(hidden||document.hidden)return;
- if(!paused){
-  t+=dt*(1+.75*Math.abs(v));
+ const small=compact.matches;
+ if(!paused)t+=dt*(1+.75*Math.abs(v));
+ if(small&&!paused){
+  moveMobile(dt);
+ }else if(!paused){
   v*=Math.exp(-dt*5.2);
   const ease=1-Math.exp(-dt*(byTitle?11.8:8.6));
   x+=(destX-x)*ease;
   y+=(destY-y)*ease;
   scale+=(destScale-scale)*ease;
  }else v=0;
- const glide=clamp(Math.abs(destX-x)/Math.max(1,innerWidth*.5));
- const arc=Math.min(46,innerHeight*.05)*glide*(1-glide)*4;
- const lift=open||paused?0:Math.sin(t*2.15)*(parked?.55:1.75)-v*(parked||byTitle?1.5:9)-Math.min(arc,Math.max(0,y-76));
- const left=x-47,top=y-55+lift;
+ let left=x-47,top=y-55;
+ if(small){
+  // Use one translation on the physical pixel grid, without extra bob or tilt.
+  const dpr=window.devicePixelRatio||1;
+  left=Math.round(left*dpr)/dpr;
+  top=Math.round(top*dpr)/dpr;
+ }else if(!open&&!paused){
+  const glide=clamp(Math.abs(destX-x)/Math.max(1,innerWidth*.5));
+  const arc=Math.min(46,innerHeight*.05)*glide*(1-glide)*4;
+  top+=Math.sin(t*2.15)*1.75-v*(byTitle?1.5:9)-Math.min(arc,Math.max(0,y-76));
+ }
  guide.style.transform='translate3d('+left.toFixed(2)+'px,'+top.toFixed(2)+'px,0)';
  launcher.style.transform='scale('+scale.toFixed(4)+') scale(var(--compact,1))';
  if(open){
