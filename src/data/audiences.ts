@@ -39,6 +39,7 @@ export const hausverwaltungen = {
 export const gewerbe = {
   "label": "Energie im Betrieb",
   "intro": "Ihr Versorger kündigt höhere Strompreise an. Geht das auch günstiger? Während Sie auf einen Rückruf warten, sucht Ihre Buchhaltung die letzten Rechnungen aller Standorte zusammen.",
+  "introClosing": "Wir kümmern uns um beides.",
   "steps": [
     [
       "Günstigere Preise verhandeln",
