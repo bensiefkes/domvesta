@@ -54,7 +54,17 @@ if (!home) questions.splice(3, 0, [
 
 <section class="section wrap bundle" id="buendel">
  <div class="lead reveal"><p class="label">{a.label}</p>
-<h2>Gemeinsam mehr<br><em>erreichen.</em></h2><p>{a.intro}{"introClosing" in a && <><br /><strong>{a.introClosing}</strong></>}</p></div>
+<h2>Gemeinsam mehr<br><em>erreichen.</em></h2><p>{a.intro}</p>
+{!home && (
+  <p class="promise reveal">
+    <strong>Wir kümmern uns{" "}
+      <span>um <span class="promise-accent">beides.<svg aria-hidden="true" focusable="false" viewBox="0 0 112 20" fill="none">
+        <path d="M3 8C27 17 64 18 95 8" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+        <circle cx="106" cy="4.5" r="4" fill="currentColor" />
+      </svg></span></span>
+    </strong>
+  </p>
+)}</div>
  <div class="net reveal" data-phase="0">
 <canvas aria-hidden="true"></canvas>
 <div class="ringlogo"><Mark class="brand-mark" uid="dv-graph" /></div>
