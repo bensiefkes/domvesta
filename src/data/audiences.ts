@@ -1,6 +1,7 @@
 export const hausverwaltungen = {
   "label": "Im Verwaltungsalltag",
-  "intro": "Die Jahresabrechnung ist fast fertig. Nur die Rechnung für den Allgemeinstrom fehlt. Gleichzeitig fragt ein Eigentümer, warum der Gasabschlag gestiegen ist. Wir kümmern uns um beides.",
+  "intro": "Die Jahresabrechnung ist fast fertig. Nur die Rechnung für den Allgemeinstrom fehlt. Gleichzeitig fragt ein Eigentümer, warum der Gasabschlag gestiegen ist.",
+  "introClosing": "Wir kümmern uns um beides.",
   "steps": [
     [
       "Strom und Gas bündeln",
