@@ -16,6 +16,22 @@
  @keyframes line-in{from{transform:scale(0,1)}to{transform:scale(1,1)}}
 }
 
+/* One short orbit under the closing word of the two audience introductions. */
+.bundle .promise{margin:clamp(1rem,1.55vw,1.45rem) 0 .4rem;color:var(--ink);font:630 clamp(1.15rem,5.95vw,1.7rem)/1.2 var(--heading);letter-spacing:-.029em}
+.promise strong{font-weight:inherit}
+.promise strong>span{white-space:nowrap}
+.promise-accent{position:relative;display:inline-block}
+.promise-accent svg{position:absolute;left:-4%;top:89%;width:115%;max-width:none;height:auto;color:var(--orange);pointer-events:none}
+@media(min-width:761px){
+ .bundle .promise{font-size:clamp(1.33rem,2.2vw,1.8rem)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .js:not(.paused) .promise.in path{stroke-dasharray:110;animation:promise-arc .58s .25s ease-out both}
+ .js:not(.paused) .promise.in circle{animation:promise-dot .22s .74s ease-out both}
+ @keyframes promise-arc{from{stroke-dashoffset:110}to{stroke-dashoffset:0}}
+ @keyframes promise-dot{from{opacity:0}to{opacity:1}}
+}
+
 /* An illustrative, switchable price curve */
 .price .extra strong{display:block}
 .price-explainer p{margin:.75rem 0 0;max-width:37rem;color:var(--dim);line-height:1.62;letter-spacing:-.012em}
